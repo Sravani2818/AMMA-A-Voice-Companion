@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #EBF1EC;
+    color: #0F291E;
+    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  }
+}
+
+@keyframes moveGlowA {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate3d(26px, -20px, 0px) scale(1.07);
+  }
+}
+
+@keyframes moveGlowB {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate3d(-24px, 18px, 0px) scale(1.08);
+  }
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes noteDrift {
+  0%, 100% {
+    transform: translateY(0px) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(5deg);
+  }
+}
+
+@keyframes ringRipple {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.55;
+  }
+  80% {
+    transform: scale(1.34);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.34);
+    opacity: 0;
+  }
+}
+
+@keyframes barBounce {
+  0%, 100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes cardRise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-glow-a {
+  animation: moveGlowA 13s ease-in-out infinite;
+}
+
+.animate-glow-b {
+  animation: moveGlowB 16s ease-in-out infinite;
+}
+
+.animate-float-gentle {
+  animation: floatGentle 4s ease-in-out infinite;
+}
+
+.animate-note-drift {
+  animation: noteDrift 3.5s ease-in-out infinite;
+}
+
+.animate-ring-ripple {
+  animation: ringRipple 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-bar-bounce {
+  transform-origin: center;
+  animation: barBounce 0.88s ease-in-out infinite;
+}
+
+.animate-card-rise {
+  animation: cardRise 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
