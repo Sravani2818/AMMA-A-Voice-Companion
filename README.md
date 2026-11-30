@@ -2,21 +2,26 @@
 
 *A voice that remembers. A heart that understands.*
 
-AMMA is a voice-first companion built for Indian users (supporting English and Telugu speech/UI modes), combining spoken reminders and everyday tasks, comforting personal and family voice memories, and medication/health tracking with clear safety guardrails.
+## The Problem
 
-## Key Modules & Features
+Many people in India—including busy students, working individuals, and elderly family members living apart or managing daily routines—struggle to stay consistent with everyday tasks, remember prescribed medications on time, and find emotional comfort when feeling lonely or homesick. Typing into complex forms or navigating dense menus often gets in the way when someone simply wants to speak naturally in English or Telugu.
 
-* **Authenticated Workspace + Captcha**: Sign Up / Sign In flow with captcha verification and per-user data isolation (`<Full Name> HOME`).
-* **Voice-First Intent Routing**: Browser speech recognition + typed command input with spoken replies (`SpeechSynthesis`), automatic tab switching, and instant voice memory audio playback.
-* **AMMA Health**: Track daily medications (marking doses taken) and save structured symptom summaries with general guidance and warning signs—scoped as a prototype assistant rather than a medical diagnosis.
-* **AMMA Memories**: Record audio from the mic or upload audio files tagged by category (`Mother`, `Father`, `Family`, `Singing`, `Motivation`, `General`), search/filter recordings, and play them back on demand or by voice.
-* **AMMA Everyday**: Manage daily reminders/tasks with completion toggles and save/search personal notes.
+## The Solution
 
-## Tech Stack
+**AMMA** is a voice-first personal companion built around natural speech and everyday care. Users can speak or type commands, hear spoken responses, switch seamlessly between core workflows, and keep their personal data organized inside an authenticated workspace (`<Full Name> HOME`) with captcha verification.
 
-* **Frontend**: React, Vite, Tailwind CSS, Web Speech API (`SpeechRecognition` & `speechSynthesis`), `MediaRecorder`
-* **Backend**: FastAPI (Python), SQLite / local persistence, JWT auth, Gemini API integration with local fallback handling
-* **Containerization**: Docker & Docker Compose
+## Core Modules
+
+* **Voice Intent Companion**: Listens via browser speech recognition (or accepts typed text), routes intents, speaks replies back (`SpeechSynthesis`), and triggers module actions automatically.
+* **AMMA Health**: Helps track daily medications with taken/un-taken toggles and records structured symptom summaries with general guidance and warning signs—explicitly scoped as a prototype support assistant rather than a medical diagnosis.
+* **AMMA Memories**: Lets users record audio directly from their microphone or upload audio files across categories (`Mother`, `Father`, `Family`, `Singing`, `Motivation`, `General`), search/filter recordings, and play comforting voices or songs immediately.
+* **AMMA Everyday**: Organizes daily reminders and tasks with completion tracking alongside searchable personal notes.
+
+## Tech Stack & Architecture
+
+* **Frontend**: React, Vite, Tailwind CSS, Web Speech API (`SpeechRecognition` & `speechSynthesis`), and `MediaRecorder` in a responsive mobile-and-desktop layout.
+* **Backend**: FastAPI (Python) with JWT authentication, local persistence, and Gemini integration with fallback handling.
+* **Deployment**: Containerized with Docker and Docker Compose (`docker-compose.yml`), configured via `.env.example`.
 
 ## Run with Docker Compose
 
