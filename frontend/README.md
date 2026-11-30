@@ -1,40 +1,39 @@
-# Amma Voice And Memory
+# 🎙️ AMMA — A Voice Companion
+> *"A voice that remembers. A heart that understands."*
 
-Redesign ONLY the frontend UI of AMMA ("A voice that remembers. A heart that understands.") into a warm, modern, calm, high-craft interface for Indian users (supporting English and Telugu speech/UI modes). Keep the backend API endpoints, request/response fields, JWT auth flow, and environment variable handling (VITE_API_BASE_URL) compatible with the existing FastAPI backend.
+**AMMA** is a voice-first personal companion built for natural everyday care in **English and Telugu**. Designed for students, working individuals, and elderly family members living apart or managing daily routines, AMMA lets users speak naturally, hear spoken responses, play comforting voice memories, stay on top of medications and tasks, and access safety support—all inside a personal workspace (`<Full Name> HOME`) protected by authentication and captcha verification.
 
-Include these exact experiences cleanly and responsively across desktop and mobile:
+---
 
-1. Sign Up / Sign In screen with captcha verification and per-user workspace (<Full Name> HOME).
+## 💡 The Problem
+Many people in India—including busy students, working professionals, and elderly family members—struggle to stay consistent with daily routines, remember prescribed medications on time, and find emotional comfort when feeling lonely or homesick. Navigating complex forms or dense menus often gets in the way when someone simply wants to speak and be understood in English or Telugu.
 
-2. Prominent Voice Companion hero/bar with browser speech recognition (SpeechRecognition), spoken replies (speechSynthesis), typed command input, language toggle (English / Telugu), automatic tab navigation, and instant voice memory playback.
+## ✨ The Solution
+**AMMA** puts natural voice interaction at the center of daily support. Users can speak commands (or type when needed), listen to spoken replies, automatically jump into relevant workflows, and keep their health logs, voice memories, routines, and safety tools organized in one calm, responsive workspace.
 
-3. Three clear module views:
+---
 
-   - AMMA Health: daily medication list with taken/un-taken toggles + structured symptom logger showing general guidance and warning signs (with a clear prototype/non-diagnostic note).
+## 🧩 Core Modules
 
-   - AMMA Memories: mic recorder (MediaRecorder) + audio file upload with category tags (Mother, Father, Family, Singing, Motivation, General), search/filter, and audio playback.
+- 🗣️ **Voice Intent Companion:** Listens via browser speech recognition (or accepts typed text), classifies intents across English and Telugu commands, speaks responses aloud (`speechSynthesis`), and automatically triggers the right workflow or audio playback.
+- 🩺 **AMMA Health:** Helps track daily medications with taken/un-taken toggles and logs structured symptom notes with general wellness guidance and warning signs *(scoped as a prototype support assistant rather than a medical diagnosis)*.
+- 🎵 **AMMA Memories:** Lets users record directly from their microphone or upload audio files across categories (**Mother**, **Father**, **Family**, **Singing**, **Motivation**, **General**), search and filter recordings, and play comforting voices or songs immediately.
+- 🔔 **AMMA Everyday:** Organizes daily reminders and tasks with completion tracking alongside searchable personal notes for quick recall.
+- 🛡️ **AMMA Safety:** Provides rapid voice-triggered safety support—including SOS/family-reach focus and destination/journey guidance—so help and reassurance are immediately accessible when needed.
 
-   - AMMA Everyday: daily reminders/tasks with completion toggles + searchable personal notes.
+---
 
-Design direction: warm ivory/sand and deep plum/terracotta or soft slate-indigo palette, crisp cards, generous spacing, subtle voice-wave visual feedback when listening/speaking, and clean typography. Do not hardcode any API keys or secrets.
+## 🛠️ Tech Stack & Architecture
 
-This project was built with [Lovable](https://lovable.dev).
+- **Frontend:** React, Vite, Tailwind CSS, Web Speech API (`SpeechRecognition` & `speechSynthesis`), and `MediaRecorder` in a responsive mobile-and-desktop layout.
+- **Backend:** FastAPI (Python) with JWT authentication, local persistence, and Gemini integration with fallback handling.
+- **Deployment:** Containerized with Docker and Docker Compose (`docker-compose.yml`), configured via `.env.example` without hardcoding secret keys.
 
-## Build with Lovable
+---
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/7ef3759e-bcc6-4fe8-9877-2643edd6e012).
+## 🚀 Run with Docker Compose
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+1. **Clone the repository and enter the project folder:**
+   ```bash
+   git clone [https://github.com/Sravani2818/AMMA-A-Voice-Companion.git](https://github.com/Sravani2818/AMMA-A-Voice-Companion.git)
+   cd AMMA-A-Voice-Companion
