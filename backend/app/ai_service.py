@@ -22,7 +22,7 @@ Classify the user's speech into ONE intent:
 - "add_reminder_task": user wants a reminder, task, deadline, or to-do.
 - "add_note": user wants to save a personal note, idea, or fact to remember.
 - "retrieve_note": user asks what they said earlier or asks to recall a note/memory/fact.
-- "play_memory": user mentions missing family/mother/father/grandparents/friends or asks to play a voice recording/memory.
+- "play_memory": user mentions missing family/mother/father/grandparents/friends or asks to play a voice recording/memory/comfort audio/song (in English or Telugu).
 - "general_chat": general greeting or everyday question.
 
 Return ONLY valid JSON matching this structure:
@@ -56,18 +56,57 @@ def _local_fallback_parse(transcript: str) -> Dict[str, Any]:
     text = transcript.strip()
     lower = text.lower()
 
-    # 1. Play memory / emotional recall
-    if any(k in lower for k in ["miss my mother", "miss mom", "miss amma", "mother's voice", "voice recording", "memory", "play recording", "singing"]):
-        query = "mother" if any(w in lower for w in ["mother", "mom", "amma"]) else text
+    # 1. Play memory / voice recording / comfort audio / song (English + Telugu)
+    voice_memory_triggers = [
+        "miss my mother",
+        "miss mom",
+        "miss amma",
+        "mother's voice",
+        "amma voice",
+        "amma's voice",
+        "play voice",
+        "voice recording",
+        "saved voice",
+        "memory",
+        "memories",
+        "play recording",
+        "singing",
+        "song",
+        "comfort",
+        "అమ్మ",
+        "వాయిస్",
+        "పాట",
+        "జ్ఞాపకం",
+        "జ్ఞాపకాలు",
+    ]
+    if any(k in lower for k in voice_memory_triggers):
+        query = (
+            "mother"
+            if any(w in lower for w in ["mother", "mom", "amma", "అమ్మ"])
+            else text
+        )
         return {
             "intent": "play_memory",
-            "spoken_response": f"Let me check your saved voice memories for {query}.",
+            "spoken_response": f"Playing your saved voice memory for {query}.",
             "extracted": {"search_query": query},
         }
 
     # 2. Retrieve note / what did I say
-    if any(k in lower for k in ["what did i tell", "what did i say", "remind me what i noted", "my note", "recall"]):
-        cleaned = re.sub(r"^(amma,?\s*)?(what did i (tell|say|note|save)\s*(you\s*)?(about\s*)?)", "", lower).strip(" ?.")
+    if any(
+        k in lower
+        for k in [
+            "what did i tell",
+            "what did i say",
+            "remind me what i noted",
+            "my note",
+            "recall",
+        ]
+    ):
+        cleaned = re.sub(
+            r"^(amma,?\s*)?(what did i (tell|say|note|save)\s*(you\s*)?(about\s*)?)",
+            "",
+            lower,
+        ).strip(" ?.")
         return {
             "intent": "retrieve_note",
             "spoken_response": f"Let me check your saved notes for {cleaned or 'recent items'}.",
@@ -75,13 +114,34 @@ def _local_fallback_parse(transcript: str) -> Dict[str, Any]:
         }
 
     # 3. Health concern
-    if any(k in lower for k in ["pain", "hurt", "hurting", "fever", "cough", "headache", "throat", "stomach", "dizzy", "sick", "symptom", "nausea"]):
-        duration_match = re.search(r"(since\s+(?:yesterday|today|morning|night|\d+\s+(?:days?|hours?|weeks?))|for\s+\d+\s+(?:days?|hours?|weeks?))", lower)
+    if any(
+        k in lower
+        for k in [
+            "pain",
+            "hurt",
+            "hurting",
+            "fever",
+            "cough",
+            "headache",
+            "throat",
+            "stomach",
+            "dizzy",
+            "sick",
+            "symptom",
+            "nausea",
+        ]
+    ):
+        duration_match = re.search(
+            r"(since\s+(?:yesterday|today|morning|night|\d+\s+(?:days?|hours?|weeks?))|for\s+\d+\s+(?:days?|hours?|weeks?))",
+            lower,
+        )
         duration = duration_match.group(1) if duration_match else "Not specified"
         return {
             "intent": "health_concern",
             "spoken_response": (
-                f"I hear that you are experiencing {text}. Please stay hydrated and rest, and if you notice trouble breathing, chest pain, or worsening symptoms, seek medical care promptly. Would you like me to save this summary?"
+                f"I hear that you are experiencing {text}. Please stay hydrated and rest, "
+                "and if you notice trouble breathing, chest pain, or worsening symptoms, "
+                "seek medical care promptly. Would you like me to save this summary?"
             ),
             "extracted": {
                 "complaint": text[:120],
@@ -96,16 +156,39 @@ def _local_fallback_parse(transcript: str) -> Dict[str, Any]:
         }
 
     # 4. Medication schedule
-    if any(k in lower for k in ["medicine", "medication", "tablet", "pill", "capsule", "prescription", "doctor prescribed", "after breakfast", "after lunch", "after dinner", "before bed"]):
-        time_match = re.search(r"(\d{1,2}(?::\d{2})?\s*(?:am|pm)|after breakfast|before breakfast|after lunch|after dinner|before sleep|at night|morning|evening)", lower)
+    if any(
+        k in lower
+        for k in [
+            "medicine",
+            "medication",
+            "tablet",
+            "pill",
+            "capsule",
+            "prescription",
+            "doctor prescribed",
+            "after breakfast",
+            "after lunch",
+            "after dinner",
+            "before bed",
+        ]
+    ):
+        time_match = re.search(
+            r"(\d{1,2}(?::\d{2})?\s*(?:am|pm)|after breakfast|before breakfast|after lunch|after dinner|before sleep|at night|morning|evening)",
+            lower,
+        )
         schedule_time = time_match.group(1).title() if time_match else "As advised"
-        freq = "Daily" if any(w in lower for w in ["every day", "daily", "everyday"]) else "As scheduled"
+        freq = (
+            "Daily"
+            if any(w in lower for w in ["every day", "daily", "everyday"])
+            else "As scheduled"
+        )
         med_match = re.search(r"(?:take|for|named|called)\s+([a-zA-Z0-9\-]+)", text)
         med_name = med_match.group(1).title() if med_match else "Prescribed Medicine"
         return {
             "intent": "add_medication",
             "spoken_response": (
-                f"I noted {med_name} scheduled for {schedule_time}, {freq.lower()}. Dosage is marked as not specified unless you confirm your prescription."
+                f"I noted {med_name} scheduled for {schedule_time}, {freq.lower()}. "
+                "Dosage is marked as not specified unless you confirm your prescription."
             ),
             "extracted": {
                 "medicine_name": med_name,
@@ -117,10 +200,31 @@ def _local_fallback_parse(transcript: str) -> Dict[str, Any]:
         }
 
     # 5. Reminder / task
-    if any(k in lower for k in ["remind me", "reminder", "task", "assignment", "deadline", "appointment", "meeting", "tomorrow", "at "]):
-        due_match = re.search(r"((?:today|tomorrow|tonight)(?:\s+at\s+\d{1,2}(?::\d{2})?\s*(?:am|pm)?)?|\bat\s+\d{1,2}(?::\d{2})?\s*(?:am|pm))", lower)
+    if any(
+        k in lower
+        for k in [
+            "remind me",
+            "reminder",
+            "task",
+            "assignment",
+            "deadline",
+            "appointment",
+            "meeting",
+            "tomorrow",
+            "at ",
+        ]
+    ):
+        due_match = re.search(
+            r"((?:today|tomorrow|tonight)(?:\s+at\s+\d{1,2}(?::\d{2})?\s*(?:am|pm)?)?|\bat\s+\d{1,2}(?::\d{2})?\s*(?:am|pm))",
+            lower,
+        )
         due_text = due_match.group(1).strip().title() if due_match else "Soon"
-        title = re.sub(r"^(amma,?\s*)?(remind me\s*(to\s*)?|add a task\s*(to\s*)?|task:\s*)", "", text, flags=re.I).strip(" .")
+        title = re.sub(
+            r"^(amma,?\s*)?(remind me\s*(to\s*)?|add a task\s*(to\s*)?|task:\s*)",
+            "",
+            text,
+            flags=re.I,
+        ).strip(" .")
         return {
             "intent": "add_reminder_task",
             "spoken_response": f"Got it. I saved '{title or text}' for {due_text}.",
@@ -132,8 +236,16 @@ def _local_fallback_parse(transcript: str) -> Dict[str, Any]:
         }
 
     # 6. Note
-    if any(k in lower for k in ["note down", "save a note", "make a note", "remember that", "note that"]):
-        content = re.sub(r"^(amma,?\s*)?(note down|save a note|make a note|remember that|note that)\s*", "", text, flags=re.I).strip(" .")
+    if any(
+        k in lower
+        for k in ["note down", "save a note", "make a note", "remember that", "note that"]
+    ):
+        content = re.sub(
+            r"^(amma,?\s*)?(note down|save a note|make a note|remember that|note that)\s*",
+            "",
+            text,
+            flags=re.I,
+        ).strip(" .")
         return {
             "intent": "add_note",
             "spoken_response": f"I saved that note for you: {content or text}.",
@@ -147,14 +259,22 @@ def _local_fallback_parse(transcript: str) -> Dict[str, Any]:
     # 7. General chat
     return {
         "intent": "general_chat",
-        "spoken_response": f"I heard you say: {text}. You can ask me to set a medication reminder, log a health concern, save a note or task, or open your voice memories.",
+        "spoken_response": (
+            f"I heard you say: {text}. You can ask me to set a medication reminder, "
+            "log a health concern, save a note or task, or open your voice memories."
+        ),
         "extracted": {"content": text},
     }
 
 
-async def understand_voice_intent(transcript: str, language: str = "en-IN") -> Tuple[Dict[str, Any], bool, str | None]:
+async def understand_voice_intent(
+    transcript: str, language: str = "en-IN"
+) -> Tuple[Dict[str, Any], bool, str | None]:
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
-    model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip() or "gemini-3.5-flash-lite"
+    model = (
+        os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip()
+        or "gemini-3.5-flash-lite"
+    )
 
     if not api_key:
         parsed = _local_fallback_parse(transcript)
@@ -190,11 +310,19 @@ async def understand_voice_intent(transcript: str, language: str = "en-IN") -> T
             .strip()
         )
         parsed = json.loads(raw_text)
-        if not isinstance(parsed, dict) or "intent" not in parsed or "spoken_response" not in parsed:
+        if (
+            not isinstance(parsed, dict)
+            or "intent" not in parsed
+            or "spoken_response" not in parsed
+        ):
             raise ValueError("Malformed Gemini JSON payload")
         if "extracted" not in parsed or not isinstance(parsed["extracted"], dict):
             parsed["extracted"] = {}
         return parsed, True, None
     except Exception as exc:
         parsed = _local_fallback_parse(transcript)
-        return parsed, False, f"Gemini unavailable ({type(exc).__name__}); used local fallback parser."
+        return (
+            parsed,
+            False,
+            f"Gemini unavailable ({type(exc).__name__}); used local fallback parser.",
+        )

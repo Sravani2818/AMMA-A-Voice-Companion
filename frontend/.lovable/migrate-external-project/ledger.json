@@ -1,0 +1,104 @@
+{
+  "source": "code-archive",
+  "project": "AMMA",
+  "capabilities": [
+    {
+      "capability": "frontend code",
+      "source": "React/Vite frontend in AMMA-for-lovable.zip",
+      "outcome": "Redesigned the frontend in the TanStack home page; FastAPI API paths and payloads remain unchanged.",
+      "status": "complete",
+      "next_action": "None."
+    },
+    {
+      "capability": "schema",
+      "source": "FastAPI SQLite schema in backend/app/db.py",
+      "outcome": "Existing backend schema remains unchanged, per the frontend-only request.",
+      "status": "preserved_external",
+      "next_action": "None unless the user later requests a backend migration."
+    },
+    {
+      "capability": "records",
+      "source": "FastAPI SQLite database and audio upload directory",
+      "outcome": "Existing records and audio remain with the existing backend; no data export was attached and no data migration is requested.",
+      "status": "preserved_external",
+      "next_action": "None unless the user later requests data migration."
+    },
+    {
+      "capability": "auth identities",
+      "source": "FastAPI /api/auth/signup, /api/auth/login, and /api/auth/me",
+      "outcome": "Keep the current captcha fields, JWT response, local token storage, and per-user workspace behavior.",
+      "status": "preserved_external",
+      "next_action": "Verify against the live API when VITE_API_BASE_URL is configured."
+    },
+    {
+      "capability": "authorization",
+      "source": "FastAPI bearer-token authorization",
+      "outcome": "Retain Authorization: Bearer <token> on authenticated API calls and the audio-token query parameter.",
+      "status": "preserved_external",
+      "next_action": "Verify against the live API when VITE_API_BASE_URL is configured."
+    },
+    {
+      "capability": "uploaded file bytes",
+      "source": "FastAPI memory audio uploads",
+      "outcome": "Continue posting audio_file multipart form data; existing file storage remains with FastAPI.",
+      "status": "preserved_external",
+      "next_action": "Verify with a live backend when configured."
+    },
+    {
+      "capability": "external providers",
+      "source": "FastAPI service configured via VITE_API_BASE_URL",
+      "outcome": "Retain the external FastAPI service; do not replace it or modify its provider integrations.",
+      "status": "preserved_external",
+      "next_action": "Set VITE_API_BASE_URL to the deployed FastAPI service for live data."
+    },
+    {
+      "capability": "public endpoints",
+      "source": "FastAPI /api route set",
+      "outcome": "Keep all existing endpoint paths, methods, request/response fields, and query parameters unchanged.",
+      "status": "preserved_external",
+      "next_action": "Verify client calls against the live API when configured."
+    },
+    {
+      "capability": "callbacks",
+      "source": "Not present in the inspected archive",
+      "outcome": "No callback changes.",
+      "status": "not_detected",
+      "next_action": "None."
+    },
+    {
+      "capability": "webhooks",
+      "source": "Not present in the inspected archive",
+      "outcome": "No webhook changes.",
+      "status": "not_detected",
+      "next_action": "None."
+    },
+    {
+      "capability": "schedules",
+      "source": "Not present in the inspected archive",
+      "outcome": "No schedule changes.",
+      "status": "not_detected",
+      "next_action": "None."
+    },
+    {
+      "capability": "secrets and environment variables",
+      "source": "Backend environment plus frontend VITE_API_BASE_URL",
+      "outcome": "Keep API base URL configuration; no API keys or backend secrets are copied into frontend code.",
+      "status": "preserved_external",
+      "next_action": "Configure VITE_API_BASE_URL in the deployment environment for live service access."
+    },
+    {
+      "capability": "cutover",
+      "source": "Existing FastAPI deployment",
+      "outcome": "No backend cutover; the redesigned frontend continues to target the existing service.",
+      "status": "not_requested",
+      "next_action": "None."
+    },
+    {
+      "capability": "verification",
+      "source": "AMMA frontend preview",
+      "outcome": "Preview build and seven focused tests passed. Browser checks verified mocked sign-in, module writes, Telugu UI, voice navigation, instant memory playback, and 390px mobile screens. Live FastAPI was not exercised.",
+      "status": "verified_with_mocks",
+      "next_action": "Configure VITE_API_BASE_URL to verify against the deployed FastAPI service."
+    }
+  ]
+}
